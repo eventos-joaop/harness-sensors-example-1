@@ -5,7 +5,7 @@ const prettier = require("eslint-config-prettier");
 
 module.exports = tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**"],
+    ignores: ["dist/**", "node_modules/**", "eslint.config.js", "commitlint.config.js"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
