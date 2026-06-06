@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:3000
+
+### ============================================================
+### SENSORES
+### ============================================================
+
+### Criar sensor de temperatura
+POST {{baseUrl}}/sensors
+Content-Type: application/json
+
+{
+  "name": "Sensor Sala",
+  "type": "temperature",
+  "unit": "°C",
+  "location": "Sala de Servidores"
+}
+
+###
+
+### Criar sensor de umidade
+POST {{baseUrl}}/sensors
+Content-Type: application/json
+
+{
+  "name": "Sensor Umidade Galpão",
+  "type": "humidity",
+  "unit": "%",
+  "location": "Galpão A"
+}
+
+###
+
+### Listar todos os sensores
+GET {{baseUrl}}/sensors
+
+###
+
+### Buscar sensor por ID
+GET {{baseUrl}}/sensors/1
+
+### ============================================================
+### LEITURAS
+### ============================================================
+
+### Adicionar leitura a um sensor
+POST {{baseUrl}}/sensors/1/readings
+Content-Type: application/json
+
+{
+  "value": 23.5
+}
+
+###
+
+### Listar leituras de um sensor
+GET {{baseUrl}}/sensors/1/readings
